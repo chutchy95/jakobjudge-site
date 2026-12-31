@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jakob Judge</title>
+<meta name="description" content="Jakob Judge is a creative strategist who makes ads.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<style>
+:root{--paper:#fff;--card:#f5f5f5;--line:#e2e2e2;--hot:#4f5f6f;--ink:#111;--soft:#5f5f5f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:20px/1.25 VT323,"Courier New",monospace;text-transform:uppercase;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid #3f55d6;outline-offset:4px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1,h2,h3,.say{text-wrap:balance}
+header,main,footer{padding-inline:clamp(16px,3vw,44px)}
+
+nav{display:flex;justify-content:flex-end;gap:28px}
+nav a{padding-block:20px;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding-block:clamp(12px,2vw,28px) clamp(28px,3vw,44px)}
+h1{font-size:clamp(40px,3.4vw,52px);line-height:1}
+.say{font-size:24px;line-height:1.3;max-width:36em}
+
+main{padding-block:clamp(20px,2vw,32px) clamp(48px,6vw,88px)}
+.top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 24px;margin-bottom:clamp(20px,2.4vw,36px)}
+h2{font-size:32px;line-height:1}
+.top p,.card p{color:var(--soft)}
+#grid,#angles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.card{padding:12px 12px 20px;border-radius:8px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.card[hidden]{display:none}
+.pic{position:relative;display:block;width:100%;aspect-ratio:4/5;border:0;padding:0;border-radius:8px;overflow:hidden;margin-bottom:16px;background:#111;color:inherit;font:inherit;text-transform:inherit}
+.pic img,.pic video{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.tab{position:absolute;left:-1px;bottom:4px;width:27px;display:grid;place-items:center;pointer-events:none}
+a.pic .tab{bottom:50%;translate:0 50%}
+.tab svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:var(--card);stroke:#cfcfcf;stroke-width:1}
+.tab span{position:relative;writing-mode:vertical-rl;transform:rotate(180deg);font-size:17px;line-height:1;white-space:nowrap}
+h3{font-size:40px;line-height:1;padding-inline:8px}
+.card p{margin-top:6px;padding-inline:8px}
+
+.bar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:fit-content;max-width:100%;margin:0 auto clamp(24px,2.6vw,36px);padding:8px;border-radius:8px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.bar button,.mail{border:0;border-radius:6px;font:inherit;text-transform:inherit;transition:background-color .2s,color .2s}
+.bar button{min-height:44px;padding:8px clamp(8px,2.4vw,24px);background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
+.bar button:hover{background:#e9e9e9}
+.bar button[aria-pressed=true]{background:var(--hot);color:#fff}
+
+/* Campaign: wall of ads */
+.wall{--h:200px;overflow:hidden;background:#111}
+.wall>*{display:grid;gap:calc(var(--h)*.05);transform:rotate(-7deg) scale(1.25)}
+.wall i{display:block;height:var(--h);width:calc(100% + var(--h)*12.75);background:repeat-x 0 0/auto 100%;animation:drift 90s linear infinite}
+.wall i:nth-child(even){animation-direction:reverse}
+@keyframes drift{to{transform:translateX(calc(var(--h)*-12.75))}}
+.pic .wall{--h:150px;position:absolute;inset:0;display:grid;align-items:center}
+.card a{color:inherit}
+.bar:has(+.note){margin-bottom:14px}
+.note{margin-bottom:clamp(20px,2.4vw,32px);text-align:center;color:var(--soft);font-size:18px}
+.roas{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 14px;margin-top:auto;padding:9px 14px 10px;border-radius:6px;background:#000;color:#dedbd2;font-size:18px;line-height:1.2}
+.roas b{font-size:30px;line-height:1;font-weight:400;color:#f2b824}
+.card:has(.roas){display:flex;flex-direction:column;padding-bottom:12px}
+.card:has(.roas)[hidden]{display:none}
+.card:has(.roas) p{margin-bottom:14px}
+.more{display:inline-block;margin-top:10px;padding-inline:8px;text-underline-offset:5px}
+
+/* Campaign view */
+#campaign,#cv,.home{display:none}
+.bf #campaign,.cv #cv{display:block}
+.bf .hero,.bf #ads,.cv .hero,.cv #ads{display:none}
+.bf .home,.cv .home{display:block;margin-right:auto}
+#campaign,#cv{padding-top:clamp(12px,2vw,28px)}
+.intro{text-align:center;display:grid;justify-items:center;gap:10px;margin-bottom:clamp(28px,3vw,44px)}
+.intro h1{font-size:clamp(40px,3.4vw,52px)}
+#campaign>.wall{--h:clamp(150px,19vw,250px);margin-inline:calc(50% - 50vw);padding-block:clamp(10px,2vw,30px)}
+.part{margin-top:clamp(56px,6vw,88px)}
+.part>p,.system p{color:var(--soft);max-width:38em;margin:8px 0 clamp(20px,2.4vw,32px)}
+.system{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,64px);align-items:center}
+.frame{padding:12px;border-radius:8px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.frame img{display:block;width:100%;height:auto;border-radius:6px}
+#cycle{position:relative;aspect-ratio:4/5}
+.slides img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.slides img.on{opacity:1}
+#flash{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+#flash img{display:block;width:100%;height:auto;border-radius:6px}
+.facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:16px clamp(20px,4vw,56px);margin:0}
+.facts dt{color:var(--soft)}
+.facts dd{margin:0;font-size:clamp(44px,5vw,72px);line-height:1}
+.facts div{display:flex;flex-direction:column-reverse}
+.sizes{display:grid;grid-template-columns:1fr .8fr .5625fr 1.91fr;gap:clamp(10px,1.6vw,24px);align-items:end}
+.sizes img{display:block;width:100%;height:auto;border-radius:6px}
+.sizes p{margin-top:8px;color:var(--soft)}
+.process{margin:0 calc(50% - 50vw);padding:clamp(36px,4vw,56px) calc(50vw - 50%) clamp(40px,4.5vw,64px);background:#000;color:#fff}
+.result{position:relative;width:fit-content;max-width:100%;margin-top:32px;padding:18px 64px 20px 24px;background:#000;border-radius:8px}
+.result strong,.result span{display:block;font-weight:400}
+/* Gold with a hard-edged glint that moves in steps, so it reads as pixels */
+.result strong{font-size:clamp(52px,6vw,76px);line-height:1;color:#f2b824;background:linear-gradient(105deg,#f2b824 0 44%,#ffe28a 44% 47%,#fff 47% 52%,#ffe28a 52% 55%,#f2b824 55%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:glint 3.6s steps(30) infinite}
+.result span{margin-top:6px;font-size:22px;line-height:1.2;color:#dedbd2}
+.result i{position:absolute;right:30px;top:24px;width:4px;height:4px;background:#ffe28a;box-shadow:0 -4px #f2b824,0 4px #f2b824,-4px 0 #f2b824,4px 0 #f2b824,0 -8px #f2b824,0 8px #f2b824,-8px 0 #f2b824,8px 0 #f2b824;animation:twinkle 1.8s steps(1) infinite}
+.result i:nth-of-type(2){right:50px;top:52px;scale:.5;animation-delay:-.6s}
+.result i:nth-of-type(3){right:20px;top:72px;scale:.5;animation-delay:-1.2s}
+@keyframes glint{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+@keyframes twinkle{0%,100%{opacity:1}35%{opacity:.35}50%{opacity:0}85%{opacity:.35}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(16px,2vw,28px);margin-top:20px}
+.steps>div{border-top:1px solid #444;padding-top:14px}
+.steps h3{font-size:24px;line-height:1.2;padding:0}
+.steps p{margin-top:4px;color:#dedbd2}
+.swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:1px 1px 14px}
+.swipe .frame{flex:0 0 min(300px,76vw);scroll-snap-align:start}
+
+/* Resume view */
+.ai{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.ai .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.made{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.made img{display:block;width:100%;height:auto;border-radius:6px}
+.made p{grid-column:1/-1;color:#dedbd2}
+.jobs{margin-top:clamp(20px,2.4vw,32px)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,4fr);gap:8px clamp(16px,2vw,28px);padding-block:24px 28px;border-top:1px solid #cfcfcf}
+.job>p,.job h3 span{color:var(--soft);font-size:20px;line-height:1.25}
+.job>p{padding-top:5px}
+.job h3{font-size:30px;line-height:1.1;padding:0}
+.job h3 span{display:block;margin-top:4px}
+.job ul{margin:0;padding:4px 0 0;list-style:none;display:grid;gap:7px}
+.job li{padding-left:20px;position:relative}
+.job li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--hot)}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(16px,2vw,28px)}
+.extras p{margin-top:8px;color:var(--soft)}
+
+footer{background:var(--ink);color:#fff;padding-block:clamp(56px,7vw,104px) 24px}
+footer h2{font-size:clamp(36px,3.4vw,52px)}
+.mail{display:inline-block;margin:20px 0 clamp(40px,4vw,64px);padding:13px 24px;border:0;border-radius:8px;background:var(--hot);color:#fff;font:inherit;text-transform:inherit;text-decoration:none;cursor:pointer}
+.mail:hover{background:#61748a}
+footer p{color:#bdbbb2}
+
+@media(max-width:1100px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}#grid,#angles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.ai{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.extras{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){#flash{grid-template-columns:repeat(3,minmax(0,1fr))}.system{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,auto)}.sizes{grid-template-columns:1fr .8fr .5625fr}.sizes>:last-child{grid-column:1/-1}}
+@media(max-width:560px){nav{gap:20px}.steps,.ai .steps{grid-template-columns:minmax(0,1fr);gap:18px}#grid,#angles{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wall i,.result strong,.result i{animation:none}.bar button,.mail{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main"><a class="home" href="#ads">← All ads</a><a href="#ads">Ads</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
+  <div class="hero">
+    <h1>Jakob Judge</h1>
+    <p class="say">I’m a creative strategist. I figure out why people buy, then turn it into ads worth stopping for.</p>
+  </div>
+</header>
+
+<main id="ads">
+  <div class="top"><h2>Selected ads</h2><p>Ads for Bells of Steel.</p></div>
+  <div class="bar" role="group" aria-label="Filter ads by type"></div>
+  <p class="note">ROAS also depends on product price, audience and spend.</p>
+  <section id="grid" aria-label="Ads"></section>
+</main>
+
+<main id="campaign">
+  <div class="intro">
+    <h1>Black Friday 2026</h1>
+    <p class="say">Ad campaign for Bells of Steel’s Black Friday sale. 351 pieces across Canada, the US, the UK and Australia.</p>
+  </div>
+  <div class="wall" role="img" aria-label="A moving wall of ads from the campaign"><div><i></i><i></i><i></i></div></div>
+
+  <section class="part process">
+    <h2>Process</h2>
+    <div class="steps">
+      <div><h3>Layouts</h3><p>I used Claude Code, Anthropic’s command-line tool, to help build basic layouts.</p></div>
+      <div><h3>Design</h3><p>I went into the files and fixed the layouts by hand.</p></div>
+      <div><h3>Resizing</h3><p>I used AI to resize all the ads.</p></div>
+      <div><h3>Production</h3><p>I used Claude Code to rename, proofread, export and organize all the ads.</p></div>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>Ad concepts</h2>
+    <p>Nine of the static ads from the campaign.</p>
+    <div id="angles"></div>
+  </section>
+
+  <section class="part system">
+    <div class="frame"><div id="cycle" class="slides" role="img" aria-label="One ad layout switching between eight products"></div></div>
+    <div>
+      <h2>Best Sellers</h2>
+      <p>Product ads built on one template, with the product, name and discount changed for each.</p>
+      <dl class="facts">
+        <div><dt>Products</dt><dd>16</dd></div>
+        <div><dt>Countries</dt><dd>4</dd></div>
+        <div><dt>Sizes</dt><dd>4</dd></div>
+        <div><dt>Ads</dt><dd>204</dd></div>
+      </dl>
+      <div class="result"><strong>8.52x ROAS</strong><span>US Hex Bar ad, $2,732 spend</span><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>Flash sales</h2>
+    <p>Product ads for six flash sales in November, each 50% off with limited units.</p>
+    <div id="flash"></div>
+  </section>
+
+  <section class="part">
+    <h2>Ad sizes</h2>
+    <p>The Nüobells ad in all four sizes.</p>
+    <div class="sizes">
+      <div><img src="ads/black-friday/size-square.jpg" alt="Nüobells ad, square" loading="lazy"><p>1:1</p></div>
+      <div><img src="ads/black-friday/seller-4.jpg" alt="Nüobells ad, portrait" loading="lazy"><p>4:5</p></div>
+      <div><img src="ads/black-friday/size-story.jpg" alt="Nüobells ad, story" loading="lazy"><p>9:16</p></div>
+      <div><img src="ads/black-friday/size-wide.jpg" alt="Nüobells ad, wide" loading="lazy"><p>1.91:1</p></div>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>Carousel</h2>
+    <p>“Sorry in advance”, a seven-card carousel with five products and their sale prices.</p>
+    <div class="swipe" id="sorry" tabindex="0" role="group" aria-label="Sorry in advance carousel"></div>
+  </section>
+</main>
+
+<main id="cv">
+  <div class="intro">
+    <h1>Resume</h1>
+    <p class="say">Designer with 10 years of experience in digital ads, branding and print. Photoshop expert, using AI for image generation and ad production.</p>
+  </div>
+
+  <section class="process ai">
+    <div>
+      <h2>How I use AI</h2>
+      <div class="steps">
+        <div><h3>Image generation</h3><p>I run various image models in my own ComfyUI setup, and use other AI image tools when they suit the job.</p></div>
+        <div><h3>Custom models</h3><p>I’m going deeper into custom image models and building my own workflows.</p></div>
+        <div><h3>Photoshop</h3><p>I’m an expert in Photoshop. I can retouch, composite and manipulate any image, AI-generated or not.</p></div>
+        <div><h3>Production</h3><p>I use Claude Code to help build layouts, which I fix by hand, and to proofread, export and organize ads.</p></div>
+      </div>
+    </div>
+    <div class="made">
+      <img src="ads/kettlebell-41.jpg" alt="41 Kettlebells in One ad">
+      <img src="ads/outdoor-workout.jpg" alt="20 minute outdoor workout ad">
+      <img src="ads/kettlebell-holiday.jpg" alt="Gift Yourself kettlebell ad">
+      <p>AI-generated images, refined in Photoshop.</p>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>Experience</h2>
+    <div class="jobs">
+      <article class="job">
+        <p>2023–Present</p>
+        <h3>Bells of Steel<span>Senior Graphic Designer</span></h3>
+        <ul>
+          <li>Produce high-volume digital ads in Figma for Canada, the US, the UK and Australia.</li>
+          <li>Generate ad images with AI, then retouch and refine them in Photoshop.</li>
+          <li>Produced the Black Friday, Boxing Day and Summer Sale campaigns for 3 years, including 351 pieces for Black Friday 2026.</li>
+          <li>Use Claude Code and AI for layouts, resizing, proofreading and export.</li>
+          <li>Make static Meta ads around different angles, including saving space, price, customer reviews and product comparisons.</li>
+          <li>Build campaign visuals with advanced compositing in Photoshop.</li>
+          <li>Prepare packaging, print and large-format files in Illustrator and InDesign.</li>
+          <li>Built the company’s first brand book and guidelines.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <p>2023</p>
+        <h3>Kapscomoto<span>Senior Graphic Designer</span></h3>
+        <ul>
+          <li>Led branding and rebranding across several sub-brands.</li>
+          <li>Designed Amazon Store landing pages and visual systems.</li>
+          <li>Built template libraries, asset databases and production spec sheets.</li>
+          <li>Retouched high volumes of product images in Photoshop.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <p>2022–2023</p>
+        <h3>Craft Worldwide<span>Freelance Production Designer</span></h3>
+        <ul>
+          <li>Prepared production-ready files for Amazon Prime, SickKids, MLSE, Mastercard and Harley-Davidson.</li>
+          <li>Built ad sets in multiple sizes from master design files.</li>
+          <li>Worked with senior designers and producers on fast turnarounds.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <p>2021–2022</p>
+        <h3>Pacific Smoke International<span>Graphic Designer</span></h3>
+        <ul>
+          <li>Created key visuals for ENVI using Photoshop, Illustrator and 3D tools.</li>
+          <li>Built the file structure, naming system and asset pipeline for a new e-commerce platform.</li>
+          <li>Created UX frameworks and sitemaps in Figma.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <p>2019–2020</p>
+        <h3>Tilray<span>Production Artist</span></h3>
+        <ul>
+          <li>Led label and packaging production during the Cannabis 2.0 launch.</li>
+          <li>Checked packaging files against Health Canada requirements.</li>
+          <li>Managed production from approved design to vendor delivery.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <p>2017–2019</p>
+        <h3>The Orthotic Group<span>Graphic Designer</span></h3>
+        <ul>
+          <li>Designed print materials, catalogs and event booth graphics.</li>
+          <li>Shot and edited product photos for hundreds of shoes and orthotics.</li>
+          <li>Designed medical marketing materials.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="part extras">
+    <div><h2>AI tools</h2><p>ComfyUI, Claude Code, Higgsfield AI, Midjourney, ChatGPT and Adobe AI.</p></div>
+    <div><h2>Design tools</h2><p>Photoshop, Figma, Illustrator and InDesign. Learning motion in After Effects and Premiere Pro.</p></div>
+    <div><h2>Education</h2><p>Durham College. Advanced Diploma, Advertising and Marketing Communications Management.</p></div>
+  </section>
+</main>
+
+<footer id="contact">
+  <h2>Let’s make some ads.</h2>
+  <button class="mail" type="button">Show my email</button><noscript><p>hello at jakobjudge dot com</p></noscript>
+  <p>© 2026 Jakob Judge</p>
+</footer>
+
+<script>
+{
+  // To add an ad: put the file in ads/ and add a line. tag is the word in the notch (keep it short); at moves the notch up.
+  // .mp4 files play on a silent loop.
+  const ads = [
+    { title: 'Black Friday 2026',  angle: 'Black Friday sale campaign. 351 pieces in four countries.',               type: 'Campaign', tag: '351 ads', link: '#black-friday' },
+    { title: 'Skip the Rush',      angle: 'The gym’s busiest hours, next to your empty garage.',           type: 'Static', tag: 'Compare', at: '75%', src: 'ads/january-rush.jpg' },
+    { title: 'The Last Kettlebell', angle: 'Product ad for a kettlebell that replaces a full rack.', type: 'Static', tag: 'Space', at: '40%', src: 'ads/last-kettlebell.jpg', roas: '13.55x', spend: '$4,435 spend, USA' },
+    { title: 'One Machine', angle: 'Product ad for the All-in-One Trainer.', type: 'Static', tag: 'Product', src: 'ads/all-in-one.jpg', roas: '23.09x', spend: '$2,006 spend, USA' },
+    { title: 'Search Bar', angle: 'Nüobell ad built around a Google-style search.', type: 'Static', tag: 'Search', at: '60%', src: 'ads/nuobell-search.jpg', roas: '24.67x', spend: '$574 spend, USA' },
+    { title: 'The Last Bench', angle: 'Product ad for the Buzz-Saw Bench.', type: 'Static', tag: 'Product', src: 'ads/last-bench.jpg', roas: '20.49x', spend: '$3,607 spend, USA' },
+    { title: 'Kettlebell Comparison', angle: 'Three adjustable kettlebells side by side.', type: 'Static', tag: 'Compare', at: '45%', src: 'ads/kettlebell-compare.jpg', roas: '7.89x', spend: '$784 spend, USA' },
+    { title: 'Whoops', angle: 'Memorial Day ad about a sale going live early.', type: 'Static', tag: 'Sale', src: 'ads/whoops.jpg', roas: '17.96x', spend: '$1,526 spend, USA' },
+    { title: '41 in One',          angle: 'Adjustable kettlebell ad. Made with Higgsfield AI, refined in Photoshop.',            type: 'Static', tag: 'Value',  src: 'ads/kettlebell-41.jpg' },
+    { title: 'One Small Footprint', angle: 'Cable tower ad about saving space.', type: 'Static', tag: 'Space', src: 'ads/one-footprint.jpg', roas: '10.82x', spend: '$6,481 spend, USA' },
+    { title: 'Our Final Sale', angle: 'Year-end sale ad written as a letter from the founder.', type: 'Static', tag: 'Letter', src: 'ads/final-sale.jpg', roas: '20.85x', spend: '$1,400 spend, USA' },
+    { title: 'Customer Comments', angle: 'Buyer comments over a home gym photo.', type: 'UGC', tag: 'Review', src: 'ads/all-in-one-comments.jpg', roas: '20.77x', spend: '$1,538 spend, Canada' },
+    { title: 'Fantastic Machine', angle: 'Customer review ad for the Oblivyon cable tower.', type: 'Static', tag: 'Review', src: 'ads/oblivyon-review.jpg', roas: '17.58x', spend: '$489 spend, USA' },
+    { title: 'Outdoor Workout',    angle: '20-minute workout ad. Made with Higgsfield AI, refined in Photoshop.',       type: 'UGC',    tag: 'How-to', src: 'ads/outdoor-workout.jpg' },
+    { title: 'Built Like a Tank', angle: 'Customer review ad for the belt squat machine.', type: 'Static', tag: 'Review', src: 'ads/belt-squat-tank.jpg', roas: '11.02x', spend: '$498 spend, USA' },
+    { title: 'Gift Yourself',      angle: 'Holiday kettlebell ad. Made with Higgsfield AI, refined in Photoshop.',             type: 'Static', tag: 'Holiday', src: 'ads/kettlebell-holiday.jpg' },
+    { title: 'The Real Cost',      angle: 'A gym membership, added up like a household budget.',           type: 'Static', tag: 'Maths', at: '76%',  src: 'ads/real-cost.jpg' },
+    { title: 'Basilisk Launch', angle: 'Launch ad for a leg extension and leg curl machine.', type: 'Static', tag: 'Launch', src: 'ads/basilisk-launch.jpg', roas: '9.92x', spend: '$780 spend, USA' },
+  ];
+  const angles = [
+    { title: 'Apology letter',  angle: 'Text ad written as a letter from the founder.',         tag: 'Text',    at: '65%', src: 'ads/black-friday/apology.jpg' },
+    { title: 'To-do list',      angle: 'Black Friday shopping list in a phone notes app.',      tag: 'Notes',   src: 'ads/black-friday/notes.jpg' },
+    { title: 'MS Paint',        angle: 'Hand-drawn ad in the style of MS Paint.',               tag: 'Drawing', at: '52%', src: 'ads/black-friday/paint.jpg' },
+    { title: 'Cardboard sign',  angle: 'Founder holding a handwritten sale sign.',              tag: 'Photo',   at: '40%', src: 'ads/black-friday/sign.jpg' },
+    { title: 'Then and now',    angle: 'Side-by-side photos from 2010 and Black Friday 2026.',  tag: 'Photo',   src: 'ads/black-friday/trunk.jpg' },
+    { title: 'Whiteboard',      angle: 'Founder and staff with the sale written on a whiteboard.', tag: 'Photo', src: 'ads/black-friday/whiteboard.jpg' },
+    { title: 'All of November', angle: 'Text ad saying the sale runs all month.',               tag: 'Text',    at: '65%', src: 'ads/black-friday/november.jpg' },
+    { title: 'Product grid',    angle: 'All the flash sale products in one ad.',                tag: 'Grid', src: 'ads/black-friday/product-grid.jpg' },
+    { title: 'Flash sale',      angle: 'Text ad for flash sales up to 50% off.',                tag: 'Offer',   src: 'ads/black-friday/offer.jpg' },
+  ];
+  const wall = '<span class="wall" aria-hidden="true"><span><i></i><i></i><i></i><i></i><i></i></span></span>';
+  const range = n => Array.from({ length: n }, (_, i) => i + 1);
+  // slides: how many images to flip through, named src-1.jpg, src-2.jpg and so on
+  const stack = (src, n, alt) => range(n).map(i => `<img src="${src}-${i}.jpg" alt="${i === 1 ? alt : ''}" class="${i === 1 ? 'on' : ''}">`).join('');
+  const media = a => a.link ? wall : a.slides ? `<span class="slides">${stack(a.src, a.slides, `${a.title} ad`)}</span>` : /\.(mp4|webm)$/i.test(a.src)
+    ? `<video src="${a.src}" autoplay muted loop playsinline></video>`
+    : `<img src="${a.src}" alt="${a.title} ad">`;
+  const pic = a => {
+    // The notch is drawn to fit its word: a flat middle as long as the text, with a curve at each end
+    const flat = a.tag.length * 7 + 8, h = flat + 44;
+    const curve = `M0 0C0 14 26 8 26 22V${22 + flat}C26 ${h - 8} 0 ${h - 14} 0 ${h}`;
+    const inside = `${media(a)}<span class="tab" style="height:${h}px${a.at ? `;bottom:min(${a.at}, 100% - ${h + 6}px)` : ''}"><svg viewBox="0 0 27 ${h}" aria-hidden="true"><path d="${curve}"/></svg><span>${a.tag}</span></span>`;
+    if (a.link) return `<a class="pic" href="${a.link}" aria-label="See the ${a.title} campaign">${inside}</a>`;
+    return `<div class="pic">${inside}</div>`;
+  };
+  const grid = document.getElementById('grid'), bar = document.querySelector('.bar');
+  const card = a => `<article class="card">${pic(a)}<h3>${a.title}</h3><p>${a.angle}</p>${a.roas ? `<div class="roas"><b>${a.roas} ROAS</b><span>${a.spend}</span></div>` : ''}${a.link ? `<a class="more" href="${a.link}">See the campaign</a>` : ''}</article>`;
+  grid.innerHTML = ads.map(card).join('');
+  document.getElementById('angles').innerHTML = angles.map(card).join('');
+  bar.innerHTML = ['All', ...new Set(ads.map(a => a.type))].map(f => `<button type="button">${f}</button>`).join('');
+
+  const cards = [...grid.children], buttons = [...bar.children];
+  const show = f => {
+    cards.forEach((c, i) => {
+      c.hidden = f !== 'All' && ads[i].type !== f;
+      const v = c.querySelector('video');
+      if (v) c.hidden ? v.pause() : v.play().catch(() => {});
+    });
+    buttons.forEach(b => b.setAttribute('aria-pressed', b.textContent === f));
+  };
+  buttons.forEach(b => b.onclick = () => show(b.textContent));
+  show('All');
+
+  // Campaign view: wall rows, product swapper, carousel
+  document.querySelectorAll('.wall i').forEach((row, i) => row.style.backgroundImage = `url(ads/black-friday/wall-${i % 3}.jpg)`);
+  document.getElementById('cycle').innerHTML = stack('ads/black-friday/seller', 8, '');
+  document.getElementById('flash').innerHTML = range(6).map(n => `<img src="ads/black-friday/flash-${n}.jpg" alt="Flash sale ad ${n} of 6" loading="lazy">`).join('');
+  const flip = (el, ms) => setInterval(() => {
+    const on = el.querySelector('.on');
+    on.classList.remove('on');
+    (on.nextElementSibling || el.firstElementChild).classList.add('on');
+  }, ms);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    document.querySelectorAll('.slides').forEach(el => flip(el, el.id === 'cycle' ? 1200 : 1800));
+  document.getElementById('sorry').innerHTML = range(7).map(n => `<div class="frame"><img src="ads/black-friday/sorry-${n}.jpg" alt="Carousel card ${n} of 7"></div>`).join('');
+
+  // The address is only put together on click, so it never sits in the page for spam bots to collect
+  document.querySelector('button.mail').onclick = e => {
+    const address = ['moc.egdujbokaj', 'olleh'].map(p => [...p].reverse().join('')).reverse().join('@');
+    const link = Object.assign(document.createElement('a'), { className: 'mail', href: 'mailto:' + address, textContent: address });
+    e.currentTarget.replaceWith(link);
+    link.focus();
+  };
+
+  // #black-friday shows the campaign, #resume the resume, anything else the main page
+  const views = { '#black-friday': 'bf', '#resume': 'cv' };
+  const route = () => {
+    if (location.hash === '#contact') return;
+    const view = views[location.hash], body = document.body.classList;
+    const was = body.contains('bf') || body.contains('cv');
+    Object.values(views).forEach(v => body.toggle(v, v === view));
+    if (view) scrollTo({ top: 0, behavior: 'instant' });
+    else if (was) document.getElementById('ads').scrollIntoView({ behavior: 'instant' });
+  };
+  addEventListener('hashchange', route);
+  route();
+}
+</script>
+</body>
+</html>
